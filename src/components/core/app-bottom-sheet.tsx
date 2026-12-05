@@ -8,7 +8,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   View,
   useWindowDimensions,
 } from "react-native";
@@ -21,6 +20,7 @@ import { testProps, viewTestProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
 
 import { AppIcon } from "./app-icon";
+import { AppText } from "./app-text";
 
 export interface AppBottomSheetProps {
   visible: boolean;
@@ -39,7 +39,7 @@ export function AppBottomSheet({
   children,
   testID,
 }: AppBottomSheetProps) {
-  const { colors, typography } = useAppTheme();
+  const { colors } = useAppTheme();
   const insets = useSafeAreaInsets();
   // Modal renders above the tab bar, so use the window's bottom inset instead of
   // the screen's inset (which includes the floating iOS NativeTabs bar height).
@@ -180,16 +180,16 @@ export function AppBottomSheet({
           >
             {title ? (
               <View style={styles.headerRow}>
-                <Text
-                  {...testProps(testID ? `${testID}_title` : undefined, title)}
-                  style={[
-                    typography.titleLarge,
-                    styles.title,
-                    { color: colors.onSurface },
-                  ]}
+                <AppText
+                  variant="titleLarge"
+                  weight="semiBold"
+                  color="onSurface"
+                  testID={testID ? `${testID}_title` : undefined}
+                  accessibilityLabel={title}
+                  style={styles.title}
                 >
                   {title}
-                </Text>
+                </AppText>
                 <Pressable
                   onPress={onClose}
                   hitSlop={8}
@@ -263,7 +263,6 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-    fontWeight: "600",
   },
   closeButton: {
     width: 36,

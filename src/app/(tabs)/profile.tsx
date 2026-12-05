@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuthSession } from "@/auth";
@@ -10,11 +10,12 @@ import {
   AppHeader,
   AppListCard,
   AppSwitch,
+  AppText,
   ThemePresetSwitcher,
   ThemeSwitcher,
   useSnackbar,
 } from "@/components/core";
-import { testIds, testProps, viewTestProps } from "@/constants/test-ids";
+import { testIds, viewTestProps } from "@/constants/test-ids";
 import {
   THEME_MODE_LABELS,
   THEME_PRESET_LABELS,
@@ -23,7 +24,7 @@ import {
 } from "@/theme";
 
 export default function ProfileScreen() {
-  const { colors, typography } = useAppTheme();
+  const { colors } = useAppTheme();
   const { themeMode, themePreset } = useThemeMode();
   const { signOut } = useAuthSession();
   const { showSnackbar } = useSnackbar();
@@ -69,33 +70,22 @@ export default function ProfileScreen() {
             accessibilityLabel="User avatar"
           />
           <View style={styles.profileInfo}>
-            <Text
-              {...testProps(testIds.profile.title)}
-              style={[typography.titleLarge, { color: colors.onSurface }]}
-            >
+            <AppText variant="titleLarge" testID={testIds.profile.title}>
               User Profile
-            </Text>
-            <Text
-              {...testProps(testIds.profile.description)}
-              style={[
-                typography.bodyMedium,
-                { color: colors.onSurfaceVariant },
-              ]}
+            </AppText>
+            <AppText
+              variant="bodyMedium"
+              color="onSurfaceVariant"
+              testID={testIds.profile.description}
             >
               user@example.com
-            </Text>
+            </AppText>
           </View>
         </View>
 
-        <Text
-          style={[
-            typography.titleMedium,
-            styles.sectionTitle,
-            { color: colors.onSurface },
-          ]}
-        >
+        <AppText variant="titleMedium" style={styles.sectionTitle}>
           Account
-        </Text>
+        </AppText>
         <AppListCard
           icon="account-edit-outline"
           title="Edit Profile"
@@ -127,15 +117,9 @@ export default function ProfileScreen() {
           testID={testIds.profile.privacyCard}
         />
 
-        <Text
-          style={[
-            typography.titleMedium,
-            styles.sectionTitle,
-            { color: colors.onSurface },
-          ]}
-        >
+        <AppText variant="titleMedium" style={styles.sectionTitle}>
           Preferences
-        </Text>
+        </AppText>
         <AppListCard
           icon="cog-outline"
           title="Appearance"
@@ -162,13 +146,13 @@ export default function ProfileScreen() {
         title="Appearance"
         testID={testIds.profile.appearanceSheet}
       >
-        <Text style={[typography.titleMedium, styles.sheetLabel]}>
+        <AppText variant="titleMedium" style={styles.sheetLabel}>
           App theme
-        </Text>
+        </AppText>
         <ThemeSwitcher testID={testIds.profile.themeModeSwitcher} />
-        <Text style={[typography.titleMedium, styles.sheetPresetLabel]}>
+        <AppText variant="titleMedium" style={styles.sheetPresetLabel}>
           Color palette
-        </Text>
+        </AppText>
         <ThemePresetSwitcher testID={testIds.profile.themePresetSwitcher} />
       </AppBottomSheet>
 
@@ -178,15 +162,13 @@ export default function ProfileScreen() {
         title="Sign out"
         testID={testIds.profile.signOutSheet}
       >
-        <Text
-          style={[
-            typography.bodyMedium,
-            styles.signOutMessage,
-            { color: colors.onSurfaceVariant },
-          ]}
+        <AppText
+          variant="bodyMedium"
+          color="onSurfaceVariant"
+          style={styles.signOutMessage}
         >
           Are you sure you want to sign out of your account?
-        </Text>
+        </AppText>
         <View style={styles.sheetActions}>
           <View style={styles.actionItem}>
             <AppButton

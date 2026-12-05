@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import {
   Pressable,
   StyleSheet,
-  Text,
   View,
   type StyleProp,
   type ViewStyle,
@@ -12,6 +11,7 @@ import { testProps, viewTestProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
 
 import { AppIcon, type AppIconName } from "./app-icon";
+import { AppText } from "./app-text";
 
 export interface AppListCardProps {
   title: string;
@@ -42,7 +42,7 @@ export function AppListCard({
   testID,
   accessibilityLabel,
 }: AppListCardProps) {
-  const { colors, typography } = useAppTheme();
+  const { colors } = useAppTheme();
 
   const effectiveLeading =
     leading ??
@@ -65,21 +65,13 @@ export function AppListCard({
         <View style={styles.leading}>{effectiveLeading}</View>
       ) : null}
       <View style={styles.content}>
-        <Text
-          style={[
-            typography.bodyLarge,
-            styles.title,
-            { color: colors.onSurface },
-          ]}
-        >
+        <AppText variant="bodyLarge" weight="medium" color="onSurface">
           {title}
-        </Text>
+        </AppText>
         {subtitle ? (
-          <Text
-            style={[typography.bodyMedium, { color: colors.onSurfaceVariant }]}
-          >
+          <AppText variant="bodyMedium" color="onSurfaceVariant">
             {subtitle}
-          </Text>
+          </AppText>
         ) : null}
       </View>
     </>
@@ -166,9 +158,6 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     gap: 2,
-  },
-  title: {
-    fontWeight: "500",
   },
   trailing: {
     marginLeft: 12,

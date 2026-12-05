@@ -1,16 +1,11 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native";
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 
-import { testProps, viewTestProps } from "@/constants/test-ids";
+import { viewTestProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
 
 import { AppButton } from "./app-button";
 import { AppIcon, type AppIconName } from "./app-icon";
+import { AppText } from "./app-text";
 
 export interface AppEmptyStateProps {
   icon: AppIconName;
@@ -37,7 +32,7 @@ export function AppEmptyState({
   testID,
   actionTestID,
 }: AppEmptyStateProps) {
-  const { colors, typography } = useAppTheme();
+  const { colors } = useAppTheme();
 
   return (
     <View {...viewTestProps(testID)} style={[styles.container, style]}>
@@ -49,30 +44,27 @@ export function AppEmptyState({
       >
         <AppIcon name={icon} size={30} color={iconColor ?? colors.primary} />
       </View>
-      <Text
-        {...testProps(testID ? `${testID}_title` : undefined, title)}
-        style={[
-          typography.titleMedium,
-          styles.title,
-          { color: colors.onSurface },
-        ]}
+      <AppText
+        variant="titleMedium"
+        color="onSurface"
+        align="center"
+        testID={testID ? `${testID}_title` : undefined}
+        accessibilityLabel={title}
+        style={styles.title}
       >
         {title}
-      </Text>
+      </AppText>
       {description ? (
-        <Text
-          {...testProps(
-            testID ? `${testID}_description` : undefined,
-            description,
-          )}
-          style={[
-            typography.bodyMedium,
-            styles.description,
-            { color: colors.onSurfaceVariant },
-          ]}
+        <AppText
+          variant="bodyMedium"
+          color="onSurfaceVariant"
+          align="center"
+          testID={testID ? `${testID}_description` : undefined}
+          accessibilityLabel={description}
+          style={styles.description}
         >
           {description}
-        </Text>
+        </AppText>
       ) : null}
       {actionLabel && onActionPress ? (
         <View style={styles.actionWrapper}>
@@ -104,11 +96,9 @@ const styles = StyleSheet.create({
   },
   title: {
     marginTop: 16,
-    textAlign: "center",
   },
   description: {
     marginTop: 6,
-    textAlign: "center",
   },
   actionWrapper: {
     marginTop: 20,

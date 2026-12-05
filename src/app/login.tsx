@@ -6,7 +6,6 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -15,14 +14,15 @@ import { useAuthSession } from "@/auth";
 import {
   AppButton,
   AppIcon,
+  AppText,
   AppTextField,
   useSnackbar,
 } from "@/components/core";
-import { testIds, testProps, viewTestProps } from "@/constants/test-ids";
+import { testIds, viewTestProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
 
 function LoginHeader() {
-  const { colors, typography } = useAppTheme();
+  const { colors } = useAppTheme();
 
   return (
     <View style={styles.header}>
@@ -31,25 +31,23 @@ function LoginHeader() {
       >
         <AppIcon name="routes" size={26} color={colors.onPrimaryContainer} />
       </View>
-      <Text
-        {...testProps(testIds.login.title, "Welcome back")}
-        style={[typography.headlineMedium, styles.welcomeTitle]}
+      <AppText
+        variant="headlineMedium"
+        testID={testIds.login.title}
+        accessibilityLabel="Welcome back"
+        style={styles.welcomeTitle}
       >
         Welcome back
-      </Text>
-      <Text
-        {...testProps(
-          testIds.login.subtitle,
-          "Sign in to continue to Expo Route Kit.",
-        )}
-        style={[
-          typography.bodyLarge,
-          styles.welcomeSubtitle,
-          { color: colors.onSurfaceVariant },
-        ]}
+      </AppText>
+      <AppText
+        variant="bodyLarge"
+        color="onSurfaceVariant"
+        testID={testIds.login.subtitle}
+        accessibilityLabel="Sign in to continue to Expo Route Kit."
+        style={styles.welcomeSubtitle}
       >
         Sign in to continue to Expo Route Kit.
-      </Text>
+      </AppText>
     </View>
   );
 }

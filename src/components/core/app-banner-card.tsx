@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import {
   Pressable,
   StyleSheet,
-  Text,
   View,
   type StyleProp,
   type ViewStyle,
@@ -12,6 +11,7 @@ import { testProps, viewTestProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
 
 import { AppIcon, type AppIconName } from "./app-icon";
+import { AppText } from "./app-text";
 
 export interface AppBannerCardProps {
   title: string;
@@ -42,7 +42,7 @@ export function AppBannerCard({
   testID,
   accessibilityLabel,
 }: AppBannerCardProps) {
-  const { colors, typography } = useAppTheme();
+  const { colors } = useAppTheme();
   const resolvedBg = backgroundColor ?? colors.primaryContainer;
   const resolvedFg = foregroundColor ?? colors.onPrimaryContainer;
 
@@ -51,19 +51,17 @@ export function AppBannerCard({
       {icon ? (
         <AppIcon name={icon} size={24} color={resolvedFg} style={styles.icon} />
       ) : null}
-      <Text style={[typography.titleLarge, { color: resolvedFg }]}>
+      <AppText variant="titleLarge" color={resolvedFg}>
         {title}
-      </Text>
+      </AppText>
       {description ? (
-        <Text
-          style={[
-            typography.bodyMedium,
-            styles.description,
-            { color: resolvedFg },
-          ]}
+        <AppText
+          variant="bodyMedium"
+          color={resolvedFg}
+          style={styles.description}
         >
           {description}
-        </Text>
+        </AppText>
       ) : null}
     </>
   );

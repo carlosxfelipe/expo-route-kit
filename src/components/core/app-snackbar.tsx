@@ -8,11 +8,13 @@ import {
   useRef,
   useState,
 } from "react";
-import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
+import { Animated, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { testIds, testProps, viewTestProps } from "@/constants/test-ids";
+import { testIds, viewTestProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
+
+import { AppText } from "./app-text";
 
 interface SnackbarContextValue {
   showSnackbar: (message: string, durationMs?: number) => void;
@@ -22,7 +24,7 @@ interface SnackbarContextValue {
 const SnackbarContext = createContext<SnackbarContextValue | null>(null);
 
 export function SnackbarProvider({ children }: { children: ReactNode }) {
-  const { colors, typography } = useAppTheme();
+  const { colors } = useAppTheme();
   const insets = useSafeAreaInsets();
   const [message, setMessage] = useState<string | null>(null);
   const opacity = useRef(new Animated.Value(0)).current;
@@ -101,15 +103,14 @@ export function SnackbarProvider({ children }: { children: ReactNode }) {
                 },
               ]}
             >
-              <Text
-                {...testProps(testIds.snackbar.text, message)}
-                style={[
-                  typography.bodyMedium,
-                  { color: colors.onInverseSurface },
-                ]}
+              <AppText
+                variant="bodyMedium"
+                color="onInverseSurface"
+                testID={testIds.snackbar.text}
+                accessibilityLabel={message}
               >
                 {message}
-              </Text>
+              </AppText>
             </Pressable>
           </Animated.View>
         ) : null}

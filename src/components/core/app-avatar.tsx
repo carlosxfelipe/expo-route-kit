@@ -1,16 +1,11 @@
 import { Image, type ImageSource } from "expo-image";
-import {
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native";
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 
 import { leafTestProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
 
 import { AppIcon } from "./app-icon";
+import { AppText } from "./app-text";
 
 export interface AppAvatarProps {
   name?: string;
@@ -78,15 +73,17 @@ export function AppAvatar({
             contentFit="cover"
           />
         ) : initials.length > 0 ? (
-          <Text
+          <AppText
+            variant="labelLarge"
+            weight="semiBold"
+            color={fgColor}
             style={{
               fontSize: radius * 0.72,
-              fontWeight: "600",
-              color: fgColor,
+              lineHeight: Math.round(radius * 0.9),
             }}
           >
             {initials}
-          </Text>
+          </AppText>
         ) : (
           <AppIcon name="account-outline" size={radius} color={fgColor} />
         )}

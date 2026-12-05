@@ -1,7 +1,6 @@
 import {
   Pressable,
   StyleSheet,
-  Text,
   View,
   type StyleProp,
   type ViewStyle,
@@ -11,6 +10,7 @@ import { testProps, viewTestProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
 
 import { AppIcon, type AppIconName } from "./app-icon";
+import { AppText } from "./app-text";
 
 export interface SegmentedSwitcherOption<T extends string> {
   value: T;
@@ -34,7 +34,7 @@ export function AppSegmentedSwitcher<T extends string>({
   style,
   testID,
 }: AppSegmentedSwitcherProps<T>) {
-  const { colors, typography } = useAppTheme();
+  const { colors } = useAppTheme();
 
   return (
     <View
@@ -81,12 +81,14 @@ export function AppSegmentedSwitcher<T extends string>({
             ]}
           >
             <AppIcon name={option.icon} size={18} color={textColor} />
-            <Text
+            <AppText
+              variant="labelLarge"
+              color={textColor}
               numberOfLines={1}
-              style={[typography.labelLarge, { color: textColor }]}
+              style={styles.label}
             >
               {option.label}
-            </Text>
+            </AppText>
           </Pressable>
         );
       })}
@@ -110,5 +112,8 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingHorizontal: 12,
     paddingVertical: 10,
+  },
+  label: {
+    flexShrink: 1,
   },
 });

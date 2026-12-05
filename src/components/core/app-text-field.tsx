@@ -9,7 +9,6 @@ import {
   Animated,
   Pressable,
   StyleSheet,
-  Text,
   TextInput,
   View,
   type KeyboardTypeOptions,
@@ -23,6 +22,7 @@ import { testProps, viewTestProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
 
 import { AppIcon, type AppIconName } from "./app-icon";
+import { AppText } from "./app-text";
 import {
   ensureWebAutofillStyle,
   getWebInputProps,
@@ -286,16 +286,15 @@ export function AppTextField({
         ) : null}
       </View>
       {hasError ? (
-        <Text
-          {...testProps(testID ? `${testID}_error` : undefined, errorText)}
-          style={[
-            typography.bodySmall,
-            styles.errorText,
-            { color: colors.error },
-          ]}
+        <AppText
+          variant="bodySmall"
+          color="error"
+          testID={testID ? `${testID}_error` : undefined}
+          accessibilityLabel={errorText}
+          style={styles.errorText}
         >
           {errorText}
-        </Text>
+        </AppText>
       ) : null}
     </View>
   );

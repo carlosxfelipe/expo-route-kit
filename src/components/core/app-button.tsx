@@ -3,7 +3,6 @@ import {
   Platform,
   Pressable,
   StyleSheet,
-  Text,
   View,
   type StyleProp,
   type ViewStyle,
@@ -13,6 +12,7 @@ import { testProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
 
 import { AppIcon, type AppIconName } from "./app-icon";
+import { AppText } from "./app-text";
 
 export type AppButtonVariant = "filled" | "tonal" | "outlined" | "text";
 
@@ -69,7 +69,7 @@ export function AppButton({
   testID,
   accessibilityLabel,
 }: AppButtonProps) {
-  const { colors, typography } = useAppTheme();
+  const { colors } = useAppTheme();
   const blocked = isDisabled || isLoading;
   const isTransparentVariant = variant === "outlined" || variant === "text";
   const webCursor = getWebCursor(blocked);
@@ -161,12 +161,13 @@ export function AppButton({
           {leftIcon ? (
             <AppIcon name={leftIcon} size={18} color={foregroundColor} />
           ) : null}
-          <Text
+          <AppText
+            variant="labelLarge"
+            color={foregroundColor}
             numberOfLines={1}
-            style={[typography.labelLarge, { color: foregroundColor }]}
           >
             {label}
-          </Text>
+          </AppText>
           {rightIcon ? (
             <AppIcon name={rightIcon} size={18} color={foregroundColor} />
           ) : null}

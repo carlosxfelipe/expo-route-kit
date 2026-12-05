@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { testProps, viewTestProps } from "@/constants/test-ids";
+import { viewTestProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
 
 import type { AppIconName } from "./app-icon";
+import { AppText } from "./app-text";
 import { HeaderActions, type HeaderActionsProps } from "./header-actions";
 
 export interface AppHeaderProps {
@@ -38,24 +39,21 @@ function HeaderTitle({
   centerTitle: boolean;
   testID?: string;
 }) {
-  const { colors, typography } = useAppTheme();
-
   return (
     <View
       pointerEvents={centerTitle ? "none" : undefined}
       style={centerTitle ? styles.centeredTitleOverlay : styles.titleContainer}
     >
-      <Text
+      <AppText
+        variant="titleLarge"
+        color="onSurface"
         numberOfLines={1}
-        {...testProps(testID ? `${testID}_title` : undefined, title)}
-        style={[
-          typography.titleLarge,
-          centerTitle ? styles.centeredTitleText : undefined,
-          { color: colors.onSurface },
-        ]}
+        testID={testID ? `${testID}_title` : undefined}
+        accessibilityLabel={title}
+        style={centerTitle ? styles.centeredTitleText : undefined}
       >
         {title}
-      </Text>
+      </AppText>
     </View>
   );
 }
@@ -148,6 +146,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   centeredTitleText: {
+    width: "100%",
     textAlign: "center",
   },
   rightSlot: {

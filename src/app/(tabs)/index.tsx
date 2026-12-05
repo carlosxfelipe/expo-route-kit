@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
@@ -8,6 +8,7 @@ import {
   AppHeader,
   type AppIconName,
   AppListCard,
+  AppText,
   useSnackbar,
 } from "@/components/core";
 import { testIds, viewTestProps } from "@/constants/test-ids";
@@ -41,7 +42,7 @@ const SHORTCUTS: readonly ShortcutItem[] = [
 ];
 
 export default function HomeScreen() {
-  const { colors, typography } = useAppTheme();
+  const { colors } = useAppTheme();
   const { showSnackbar } = useSnackbar();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -78,9 +79,9 @@ export default function HomeScreen() {
           testID={testIds.home.welcomeBanner}
         />
 
-        <Text style={[typography.titleMedium, styles.sectionTitle]}>
+        <AppText variant="titleMedium" style={styles.sectionTitle}>
           Quick Navigation
-        </Text>
+        </AppText>
         {SHORTCUTS.map((item) => (
           <AppListCard
             key={item.route}
@@ -92,9 +93,9 @@ export default function HomeScreen() {
           />
         ))}
 
-        <Text style={[typography.titleMedium, styles.sectionTitle]}>
+        <AppText variant="titleMedium" style={styles.sectionTitle}>
           Resources
-        </Text>
+        </AppText>
         <AppListCard
           icon="github"
           title="GitHub Repository"

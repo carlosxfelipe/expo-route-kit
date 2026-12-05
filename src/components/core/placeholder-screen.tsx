@@ -1,10 +1,11 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { testProps, viewTestProps } from "@/constants/test-ids";
+import { viewTestProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
 
 import { AppHeader } from "./app-header";
+import { AppText } from "./app-text";
 
 export interface PlaceholderScreenProps {
   title: string;
@@ -23,7 +24,7 @@ export function PlaceholderScreen({
   titleTestID,
   descriptionTestID,
 }: PlaceholderScreenProps) {
-  const { colors, typography } = useAppTheme();
+  const { colors } = useAppTheme();
   const insets = useSafeAreaInsets();
 
   return (
@@ -42,26 +43,25 @@ export function PlaceholderScreen({
           },
         ]}
       >
-        <Text
-          {...testProps(titleTestID, title)}
-          style={[
-            typography.headlineSmall,
-            styles.title,
-            { color: colors.onSurface },
-          ]}
+        <AppText
+          variant="headlineSmall"
+          color="onSurface"
+          align="center"
+          testID={titleTestID}
+          accessibilityLabel={title}
         >
           {title}
-        </Text>
-        <Text
-          {...testProps(descriptionTestID, description)}
-          style={[
-            typography.bodyMedium,
-            styles.description,
-            { color: colors.onSurfaceVariant },
-          ]}
+        </AppText>
+        <AppText
+          variant="bodyMedium"
+          color="onSurfaceVariant"
+          align="center"
+          testID={descriptionTestID}
+          accessibilityLabel={description}
+          style={styles.description}
         >
           {description}
-        </Text>
+        </AppText>
       </View>
     </View>
   );
@@ -77,11 +77,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 24,
   },
-  title: {
-    textAlign: "center",
-  },
   description: {
     marginTop: 8,
-    textAlign: "center",
   },
 });

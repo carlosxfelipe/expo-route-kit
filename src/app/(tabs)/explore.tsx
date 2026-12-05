@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
@@ -13,11 +13,12 @@ import {
   AppSearchHeader,
   AppSegmentedSwitcher,
   AppSwitch,
+  AppText,
   AppTextField,
   type SegmentedSwitcherOption,
   useSnackbar,
 } from "@/components/core";
-import { testIds, testProps, viewTestProps } from "@/constants/test-ids";
+import { testIds, viewTestProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
 
 const VIEW_OPTIONS: readonly SegmentedSwitcherOption<
@@ -34,14 +35,15 @@ const LAYOUT_OPTIONS: readonly SegmentedSwitcherOption<"List" | "Grid">[] = [
 ];
 
 function SectionTitle({ title }: { title: string }) {
-  const { typography } = useAppTheme();
   return (
-    <Text style={[typography.titleMedium, styles.sectionTitle]}>{title}</Text>
+    <AppText variant="titleMedium" style={styles.sectionTitle}>
+      {title}
+    </AppText>
   );
 }
 
 export default function ExploreScreen() {
-  const { colors, typography } = useAppTheme();
+  const { colors } = useAppTheme();
   const { showSnackbar } = useSnackbar();
   const insets = useSafeAreaInsets();
 
@@ -175,19 +177,15 @@ export default function ExploreScreen() {
           />
         </View>
         {searchQuery.length > 0 ? (
-          <Text
-            {...testProps(
-              testIds.explore.searchQueryText,
-              `Query: "${searchQuery}"`,
-            )}
-            style={[
-              typography.bodySmall,
-              styles.helperText,
-              { color: colors.onSurfaceVariant },
-            ]}
+          <AppText
+            variant="bodySmall"
+            color="onSurfaceVariant"
+            testID={testIds.explore.searchQueryText}
+            accessibilityLabel={`Query: "${searchQuery}"`}
+            style={styles.helperText}
           >
             {`Query: "${searchQuery}"`}
-          </Text>
+          </AppText>
         ) : null}
 
         <View style={styles.sectionGap} />
@@ -311,19 +309,15 @@ export default function ExploreScreen() {
           onChanged={setSelectedView}
           testID={testIds.explore.viewSwitcher}
         />
-        <Text
-          {...testProps(
-            testIds.explore.selectedViewText,
-            `Selected view: ${selectedView}`,
-          )}
-          style={[
-            typography.bodySmall,
-            styles.helperText,
-            { color: colors.onSurfaceVariant },
-          ]}
+        <AppText
+          variant="bodySmall"
+          color="onSurfaceVariant"
+          testID={testIds.explore.selectedViewText}
+          accessibilityLabel={`Selected view: ${selectedView}`}
+          style={styles.helperText}
         >
           {`Selected view: ${selectedView}`}
-        </Text>
+        </AppText>
 
         <View style={styles.itemGap16} />
         <AppSegmentedSwitcher
@@ -332,19 +326,15 @@ export default function ExploreScreen() {
           onChanged={setSelectedLayout}
           testID={testIds.explore.layoutSwitcher}
         />
-        <Text
-          {...testProps(
-            testIds.explore.selectedLayoutText,
-            `Selected layout: ${selectedLayout}`,
-          )}
-          style={[
-            typography.bodySmall,
-            styles.helperText,
-            { color: colors.onSurfaceVariant },
-          ]}
+        <AppText
+          variant="bodySmall"
+          color="onSurfaceVariant"
+          testID={testIds.explore.selectedLayoutText}
+          accessibilityLabel={`Selected layout: ${selectedLayout}`}
+          style={styles.helperText}
         >
           {`Selected layout: ${selectedLayout}`}
-        </Text>
+        </AppText>
       </ScrollView>
 
       <AppBottomSheet

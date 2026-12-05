@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 
 import { testProps } from "@/constants/test-ids";
 import { useAppTheme } from "@/theme";
 
 import { AppIcon, type AppIconName } from "./app-icon";
+import { AppText } from "./app-text";
 
 export interface HeaderActionsProps {
   actions?: ReactNode;
@@ -61,12 +62,15 @@ export function HeaderActions({
               <View
                 style={[styles.countBadge, { backgroundColor: colors.error }]}
               >
-                <Text
-                  style={[styles.countBadgeText, { color: colors.onError }]}
+                <AppText
+                  variant="labelMedium"
+                  weight="bold"
+                  color="onError"
+                  style={styles.countBadgeText}
                   numberOfLines={1}
                 >
                   {badgeLabel}
-                </Text>
+                </AppText>
               </View>
             ) : showRightIconBadge ? (
               <View
@@ -111,7 +115,6 @@ const styles = StyleSheet.create({
   },
   countBadgeText: {
     fontSize: 10,
-    fontWeight: "700",
     lineHeight: 12,
   },
   dotBadge: {
