@@ -1,6 +1,7 @@
 import {
   type ComponentRef,
   type ReactNode,
+  type RefObject,
   useEffect,
   useRef,
   useState,
@@ -47,8 +48,10 @@ export interface AppTextFieldProps {
   enabled?: boolean;
   multiline?: boolean;
   numberOfLines?: number;
+  maxLength?: number;
   borderRadius?: number;
   labelBackgroundColor?: string;
+  inputRef?: RefObject<ComponentRef<typeof TextInput> | null>;
   style?: StyleProp<ViewStyle>;
   testID?: string;
   accessibilityLabel?: string;
@@ -72,8 +75,10 @@ export function AppTextField({
   enabled = true,
   multiline = false,
   numberOfLines = 1,
+  maxLength,
   borderRadius = 14,
   labelBackgroundColor,
+  inputRef: externalInputRef,
   style,
   testID,
   accessibilityLabel,
@@ -83,7 +88,8 @@ export function AppTextField({
   const [isObscured, setIsObscured] = useState(obscureText);
   const [internalText, setInternalText] = useState(value ?? "");
   const [isAutofilled, setIsAutofilled] = useState(false);
-  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const internalInputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const inputRef = externalInputRef ?? internalInputRef;
 
   useEffect(() => {
     ensureWebAutofillStyle();
@@ -263,6 +269,7 @@ export function AppTextField({
           editable={enabled}
           multiline={isMultiline}
           numberOfLines={isMultiline ? numberOfLines : 1}
+          maxLength={maxLength}
           keyboardType={keyboardType}
           returnKeyType={returnKeyType}
           autoComplete={autoComplete}

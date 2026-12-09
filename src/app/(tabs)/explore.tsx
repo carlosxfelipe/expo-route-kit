@@ -7,6 +7,7 @@ import {
   AppBannerCard,
   AppBottomSheet,
   AppButton,
+  AppDatePickerField,
   AppEmptyState,
   AppHeader,
   AppListCard,
@@ -52,6 +53,7 @@ export default function ExploreScreen() {
   const [searchQuery, setSearchQuery] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [selectedDate, setSelectedDate] = useState("");
   const [sheetVisible, setSheetVisible] = useState(false);
   const [selectedView, setSelectedView] = useState<"Day" | "Week" | "Month">(
     "Day",
@@ -268,6 +270,26 @@ export default function ExploreScreen() {
           enableVisibilityToggle
           testID={testIds.explore.passwordInput}
         />
+
+        <View style={styles.sectionGap} />
+        <SectionTitle title="AppDatePickerField" />
+        <AppDatePickerField
+          value={selectedDate}
+          onChange={setSelectedDate}
+          label="Event Date"
+          testID={testIds.explore.datePickerInput}
+        />
+        {selectedDate ? (
+          <AppText
+            variant="bodySmall"
+            color="onSurfaceVariant"
+            testID={testIds.explore.selectedDateText}
+            accessibilityLabel={`Selected ISO date: ${selectedDate}`}
+            style={styles.helperText}
+          >
+            {`Selected ISO date: ${selectedDate}`}
+          </AppText>
+        ) : null}
 
         <View style={styles.sectionGap} />
         <SectionTitle title="AppBottomSheet" />

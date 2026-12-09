@@ -24,6 +24,11 @@
  * - AppSearchHeader:       `${testID}_wrapper`, `${testID}_clear`
  * - AppTextField:          `${testID}_wrapper`, `${testID}_container`,
  *                          `${testID}_toggle_visibility`, `${testID}_error`
+ * - AppDatePickerField:    `${testID}_toggle_btn`, `${testID}_helper`,
+ *                          `${testID}_picker`, `${testID}_picker_summary_date`,
+ *                          `${testID}_picker_summary_detail`, `${testID}_wheel`,
+ *                          `${testID}_day_*`, `${testID}_month_*`, `${testID}_year_*`,
+ *                          `${testID}_cancel`, `${testID}_confirm`
  * - AppBottomSheet:        `${testID}_title`, `${testID}_close`, `${testID}_backdrop`
  * - AppEmptyState:         `${testID}_title`, `${testID}_description`
  * - AppSegmentedSwitcher:  `${testID}_${option.value.toLowerCase()}`
@@ -87,6 +92,8 @@ export const testIds = {
     emptyStateActionButton: "btn_explore_empty_action",
     usernameInput: "input_explore_username",
     passwordInput: "input_explore_password",
+    datePickerInput: "input_explore_date",
+    selectedDateText: "txt_explore_selected_date",
     openBottomSheetButton: "btn_explore_open_sheet",
     quickActionsSheet: "sheet_explore_quick_actions",
     sheetShareCard: "btn_explore_sheet_share",

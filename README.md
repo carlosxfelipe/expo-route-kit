@@ -130,7 +130,7 @@ The template supports **Light**, **Dark**, and **System** appearance modes (`The
 ## Core Components & Screens
 
 - **Screens (`src/app/`):** `login.tsx`, `(tabs)/index.tsx` (Home), `(tabs)/explore.tsx` (interactive component showcase), and `(tabs)/profile.tsx` (Profile).
-- **Core UI (`src/components/core/`):** `AppButton`, `AppTextField`, `AppHeader`, `AppSearchHeader`, `AppListCard`, `AppBannerCard`, `AppEmptyState`, `AppBottomSheet`, `AppAvatar`, `AppSegmentedSwitcher`, `ThemeSwitcher`, `ThemePresetSwitcher`, `SnackbarProvider` / `useSnackbar`, `PlaceholderScreen`, and `AppIcon`.
+- **Core UI (`src/components/core/`):** `AppButton`, `AppTextField`, `AppDatePickerField`, `AppHeader`, `AppSearchHeader`, `AppListCard`, `AppBannerCard`, `AppEmptyState`, `AppBottomSheet`, `AppAvatar`, `AppSegmentedSwitcher`, `ThemeSwitcher`, `ThemePresetSwitcher`, `SnackbarProvider` / `useSnackbar`, `PlaceholderScreen`, and `AppIcon`.
 
 ## E2E Testing with Maestro
 
