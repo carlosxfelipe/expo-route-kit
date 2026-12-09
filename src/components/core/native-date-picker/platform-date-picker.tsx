@@ -74,6 +74,7 @@ export function PlatformDatePicker({
   seedIsoDate,
   minDateKey,
   maxDateKey,
+  title,
   confirmLabel,
   cancelLabel,
   onConfirm,
@@ -214,6 +215,11 @@ export function PlatformDatePicker({
               { borderBottomColor: colors.outlineVariant },
             ]}
           >
+            {title ? (
+              <AppText variant="labelMedium" color="onSurfaceVariant">
+                {title}
+              </AppText>
+            ) : null}
             <AppText
               variant="headlineSmall"
               weight="semiBold"
@@ -474,6 +480,7 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   header: {
+    gap: 4,
     paddingHorizontal: 24,
     paddingTop: 20,
     paddingBottom: 16,

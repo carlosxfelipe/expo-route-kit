@@ -7,8 +7,6 @@ export {
   type AppButtonVariant,
 } from "./app-button";
 export {
-  AppDatePickerField,
-  type AppDatePickerFieldProps,
   type DateDisplayFormat,
   formatDateDisplay,
   formatDateInputMask,
@@ -17,7 +15,7 @@ export {
   parseIsoDate,
   type ParsedIsoDate,
   toIsoDate,
-} from "./app-date-picker-field";
+} from "./date-picker-shared";
 export {
   type AndroidNativeDatePickerVariant,
   AppNativeDatePickerField,

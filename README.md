@@ -130,17 +130,15 @@ The template supports **Light**, **Dark**, and **System** appearance modes (`The
 ## Core Components & Screens
 
 - **Screens (`src/app/`):** `login.tsx`, `(tabs)/index.tsx` (Home), `(tabs)/explore.tsx` (interactive component showcase), and `(tabs)/profile.tsx` (Profile).
-- **Core UI (`src/components/core/`):** `AppButton`, `AppText`, `AppTextField`, `AppDatePickerField`, `AppNativeDatePickerField`, `AppSwitch`, `AppHeader`, `AppSearchHeader`, `AppListCard`, `AppBannerCard`, `AppEmptyState`, `AppBottomSheet`, `AppAvatar`, `AppSegmentedSwitcher`, `ThemeSwitcher`, `ThemePresetSwitcher`, `SnackbarProvider` / `useSnackbar`, `PlaceholderScreen`, `HeaderActions`, and `AppIcon`.
+- **Core UI (`src/components/core/`):** `AppButton`, `AppText`, `AppTextField`, `AppNativeDatePickerField`, `AppSwitch`, `AppHeader`, `AppSearchHeader`, `AppListCard`, `AppBannerCard`, `AppEmptyState`, `AppBottomSheet`, `AppAvatar`, `AppSegmentedSwitcher`, `ThemeSwitcher`, `ThemePresetSwitcher`, `SnackbarProvider` / `useSnackbar`, `PlaceholderScreen`, `HeaderActions`, and `AppIcon`.
 
-### `AppDatePickerField` vs `AppNativeDatePickerField`
+### `AppNativeDatePickerField`
 
-Both components share the same masked keyboard input, bounds/validation logic, and normalized ISO `YYYY-MM-DD` state via `src/components/core/date-picker-shared.tsx`:
+Combines masked keyboard input, bounds/validation logic, and normalized ISO `YYYY-MM-DD` state (via `src/components/core/date-picker-shared.tsx`) with platform-native date picker UI per OS:
 
-- **`AppDatePickerField`** (`src/components/core/app-date-picker-field.tsx`) — cross-platform 3-column bottom-sheet wheel picker with identical UI across Android, iOS, and Web.
-- **`AppNativeDatePickerField`** (`src/components/core/app-native-date-picker-field.tsx`) — platform-native date picker UI per OS:
-  - **Android:** Material 3 `DatePickerDialog` (`@expo/ui/jetpack-compose`).
-  - **iOS:** SwiftUI `BottomSheet` + `DatePicker` (`@expo/ui/swift-ui`).
-  - **Web:** themed Material 3 calendar modal fallback matching `useAppTheme()`.
+- **Android:** Material 3 `DatePickerDialog` (`@expo/ui/jetpack-compose`).
+- **iOS:** SwiftUI `BottomSheet` + `DatePicker` (`@expo/ui/swift-ui`).
+- **Web:** themed Material 3 calendar modal fallback matching `useAppTheme()`.
 
 ## E2E Testing with Maestro
 
