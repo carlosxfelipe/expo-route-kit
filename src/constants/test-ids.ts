@@ -29,6 +29,10 @@
  *                          `${testID}_picker_summary_detail`, `${testID}_wheel`,
  *                          `${testID}_day_*`, `${testID}_month_*`, `${testID}_year_*`,
  *                          `${testID}_cancel`, `${testID}_confirm`
+ * - AppNativeDatePickerField: `${testID}_toggle_btn`, `${testID}_helper`,
+ *                          `${testID}_picker`, `${testID}_backdrop`,
+ *                          `${testID}_prev_month`, `${testID}_next_month`,
+ *                          `${testID}_day_*`, `${testID}_cancel`, `${testID}_confirm` (Web fallback)
  * - AppBottomSheet:        `${testID}_title`, `${testID}_close`, `${testID}_backdrop`
  * - AppEmptyState:         `${testID}_title`, `${testID}_description`
  * - AppSegmentedSwitcher:  `${testID}_${option.value.toLowerCase()}`
@@ -94,6 +98,8 @@ export const testIds = {
     passwordInput: "input_explore_password",
     datePickerInput: "input_explore_date",
     selectedDateText: "txt_explore_selected_date",
+    nativeDatePickerInput: "input_explore_native_date",
+    selectedNativeDateText: "txt_explore_selected_native_date",
     openBottomSheetButton: "btn_explore_open_sheet",
     quickActionsSheet: "sheet_explore_quick_actions",
     sheetShareCard: "btn_explore_sheet_share",

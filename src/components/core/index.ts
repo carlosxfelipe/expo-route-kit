@@ -18,6 +18,12 @@ export {
   type ParsedIsoDate,
   toIsoDate,
 } from "./app-date-picker-field";
+export {
+  type AndroidNativeDatePickerVariant,
+  AppNativeDatePickerField,
+  type AppNativeDatePickerFieldProps,
+  type IosNativeDatePickerStyle,
+} from "./app-native-date-picker-field";
 export { AppEmptyState, type AppEmptyStateProps } from "./app-empty-state";
 export { AppHeader, type AppHeaderProps } from "./app-header";
 export { AppIcon, type AppIconName, type AppIconProps } from "./app-icon";

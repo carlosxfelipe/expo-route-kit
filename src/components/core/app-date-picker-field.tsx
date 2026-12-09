@@ -1,21 +1,10 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  type ComponentRef,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
-import {
-  Keyboard,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
   Pressable,
-  type StyleProp,
   StyleSheet,
-  type TextInput,
   View,
-  type ViewStyle,
 } from "react-native";
 import Animated, {
   interpolate,
@@ -30,17 +19,32 @@ import { useAppTheme } from "@/theme";
 
 import { AppBottomSheet } from "./app-bottom-sheet";
 import { AppButton } from "./app-button";
-import { AppIcon } from "./app-icon";
 import { AppText } from "./app-text";
-import { AppTextField } from "./app-text-field";
+import {
+  type BaseDatePickerFieldProps,
+  type DateDisplayFormat,
+  DatePickerInputShell,
+  formatDateDisplay,
+  formatDateInputMask,
+  formatLocalDateKey,
+  getDaysInMonth,
+  parseDisplayToIsoDate,
+  parseIsoDate,
+  type ParsedIsoDate,
+  toIsoDate,
+  useDatePickerField,
+} from "./date-picker-shared";
 
-export type DateDisplayFormat = "MM/DD/YYYY" | "DD/MM/YYYY" | "YYYY-MM-DD";
-
-export interface ParsedIsoDate {
-  year: number;
-  monthIndex: number; // 0-based (0 = January)
-  day: number;
-}
+export {
+  type DateDisplayFormat,
+  formatDateDisplay,
+  formatDateInputMask,
+  formatLocalDateKey,
+  parseDisplayToIsoDate,
+  parseIsoDate,
+  type ParsedIsoDate,
+  toIsoDate,
+};
 
 const DEFAULT_MONTH_NAMES = [
   "January",
@@ -64,133 +68,6 @@ const VERTICAL_PADDING = (PICKER_HEIGHT - ITEM_HEIGHT) / 2;
 const FADE_SLICE_OPACITIES = [
   0.96, 0.88, 0.76, 0.62, 0.46, 0.32, 0.2, 0.1, 0.04, 0,
 ] as const;
-
-function isValidCalendarDate(
-  year: number,
-  monthIndex: number,
-  day: number,
-): boolean {
-  if (
-    !Number.isInteger(year) ||
-    !Number.isInteger(monthIndex) ||
-    !Number.isInteger(day) ||
-    year < 1 ||
-    monthIndex < 0 ||
-    monthIndex > 11 ||
-    day < 1
-  ) {
-    return false;
-  }
-  const parsed = new Date(0);
-  parsed.setFullYear(year, monthIndex, day);
-  return (
-    parsed.getFullYear() === year &&
-    parsed.getMonth() === monthIndex &&
-    parsed.getDate() === day
-  );
-}
-
-function getDaysInMonth(year: number, monthIndex: number): number {
-  const date = new Date(0);
-  date.setFullYear(year, monthIndex + 1, 0);
-  return date.getDate();
-}
-
-export function formatLocalDateKey(date: Date): string {
-  const year = String(date.getFullYear()).padStart(4, "0");
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-export function toIsoDate(
-  year: number,
-  monthIndex: number,
-  day: number,
-): string {
-  return `${String(year).padStart(4, "0")}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-}
-
-export function parseIsoDate(isoDate: string): ParsedIsoDate | undefined {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
-  if (!match) return undefined;
-  const year = Number(match[1]);
-  const monthIndex = Number(match[2]) - 1;
-  const day = Number(match[3]);
-  if (!isValidCalendarDate(year, monthIndex, day)) {
-    return undefined;
-  }
-  return { year, monthIndex, day };
-}
-
-export function formatDateDisplay(
-  isoDate: string,
-  format: DateDisplayFormat = "MM/DD/YYYY",
-): string {
-  const parsed = parseIsoDate(isoDate);
-  if (!parsed) return "";
-  const yyyy = String(parsed.year).padStart(4, "0");
-  const mm = String(parsed.monthIndex + 1).padStart(2, "0");
-  const dd = String(parsed.day).padStart(2, "0");
-
-  switch (format) {
-    case "DD/MM/YYYY":
-      return `${dd}/${mm}/${yyyy}`;
-    case "YYYY-MM-DD":
-      return `${yyyy}-${mm}-${dd}`;
-    case "MM/DD/YYYY":
-      return `${mm}/${dd}/${yyyy}`;
-  }
-}
-
-export function formatDateInputMask(
-  raw: string,
-  format: DateDisplayFormat = "MM/DD/YYYY",
-): string {
-  const trimmed = raw.trim();
-  if (format !== "YYYY-MM-DD" && /^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
-    const formatted = formatDateDisplay(trimmed, format);
-    if (formatted) return formatted;
-  }
-
-  const digits = trimmed.replace(/\D+/g, "").slice(0, 8);
-  if (format === "YYYY-MM-DD") {
-    if (digits.length <= 4) return digits;
-    if (digits.length <= 6) return `${digits.slice(0, 4)}-${digits.slice(4)}`;
-    return `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6)}`;
-  }
-
-  if (digits.length <= 2) return digits;
-  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-}
-
-export function parseDisplayToIsoDate(
-  display: string,
-  format: DateDisplayFormat = "MM/DD/YYYY",
-): string | undefined {
-  const trimmed = display.trim();
-  if (format === "YYYY-MM-DD") {
-    const parsed = parseIsoDate(trimmed);
-    return parsed
-      ? toIsoDate(parsed.year, parsed.monthIndex, parsed.day)
-      : undefined;
-  }
-
-  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(trimmed);
-  if (!match) return undefined;
-
-  const first = Number(match[1]);
-  const second = Number(match[2]);
-  const year = Number(match[3]);
-  const monthIndex = (format === "DD/MM/YYYY" ? second : first) - 1;
-  const day = format === "DD/MM/YYYY" ? first : second;
-
-  if (!isValidCalendarDate(year, monthIndex, day)) {
-    return undefined;
-  }
-  return toIsoDate(year, monthIndex, day);
-}
 
 interface WheelOption<T extends string | number> {
   value: T;
@@ -449,52 +326,15 @@ function WheelFadeOverlay({
   );
 }
 
-export interface AppDatePickerFieldProps {
-  /** Selected date in ISO `YYYY-MM-DD` format, or `""` when empty. */
-  value: string;
-  /** Called with a valid ISO `YYYY-MM-DD` date, or `""` while incomplete/cleared. */
-  onChange: (isoDate: string) => void;
-  /** Floating field label. Defaults to `"Date"`. */
-  label?: string;
-  /** Placeholder shown when focused. Defaults to the active `displayFormat`. */
-  hintText?: string;
-  /** Helper caption displayed below the field when no error is active. */
-  helperText?: string;
-  /** External validation error message (overrides internal validation errors). */
-  errorText?: string;
-  /** Visual date mask and wheel column ordering. Defaults to `"MM/DD/YYYY"`. */
-  displayFormat?: DateDisplayFormat;
-  /** Minimum selectable/valid date in ISO `YYYY-MM-DD` format. */
-  minDate?: string;
-  /** Maximum selectable/valid date in ISO `YYYY-MM-DD` format. */
-  maxDate?: string;
-  /** Initial wheel position (ISO `YYYY-MM-DD`) when opening the picker with no value. */
-  initialPickerDate?: string;
-  /** Title shown in the bottom sheet header. Defaults to `label`. */
-  pickerTitle?: string;
-  /** Confirm button label inside the bottom sheet. Defaults to `"Confirm"`. */
-  confirmLabel?: string;
-  /** Cancel button label inside the bottom sheet. Defaults to `"Cancel"`. */
-  cancelLabel?: string;
-  /** Error message when a typed date is not a valid calendar date. */
-  invalidDateMessage?: string;
-  /** Error message when a typed date falls outside `[minDate, maxDate]`. */
-  outOfRangeMessage?: string;
+export interface AppDatePickerFieldProps extends BaseDatePickerFieldProps {
   /** 12 month labels starting from January. Defaults to English month names. */
   monthNames?: readonly string[];
   /** Column accessibility labels (`day`, `month`, `year`). */
   columnLabels?: { day: string; month: string; year: string };
-  /** Optional custom validation hook receiving a valid ISO `YYYY-MM-DD` date. */
-  validate?: (isoDate: string) => string | undefined;
   /** Optional trailing text displayed inside the picker's summary card. */
   formatSummaryDetail?: (draftIsoDate: string) => string | undefined;
   /** Whether to show the summary card above the wheel. Defaults to true only when `formatSummaryDetail` returns text. */
   showSummaryCard?: boolean;
-  enabled?: boolean;
-  labelBackgroundColor?: string;
-  style?: StyleProp<ViewStyle>;
-  testID?: string;
-  accessibilityLabel?: string;
 }
 
 /**
@@ -530,121 +370,38 @@ export function AppDatePickerField({
 }: AppDatePickerFieldProps) {
   const { colors } = useAppTheme();
 
-  const { minDateKey, maxDateKey, minYear, maxYear, defaultPickerParsed } =
-    useMemo(() => {
-      const today = new Date();
-      const currentYear = today.getFullYear();
-      const fallbackMin = `${String(currentYear - 120).padStart(4, "0")}-01-01`;
-      const fallbackMax = `${String(currentYear + 50).padStart(4, "0")}-12-31`;
-
-      const parsedMin = minDate ? parseIsoDate(minDate) : undefined;
-      const parsedMax = maxDate ? parseIsoDate(maxDate) : undefined;
-
-      let resolvedMin = parsedMin
-        ? toIsoDate(parsedMin.year, parsedMin.monthIndex, parsedMin.day)
-        : fallbackMin;
-      let resolvedMax = parsedMax
-        ? toIsoDate(parsedMax.year, parsedMax.monthIndex, parsedMax.day)
-        : fallbackMax;
-
-      if (resolvedMin > resolvedMax) {
-        [resolvedMin, resolvedMax] = [resolvedMax, resolvedMin];
-      }
-
-      const minParts = parseIsoDate(resolvedMin)!;
-      const maxParts = parseIsoDate(resolvedMax)!;
-
-      const todayKey = formatLocalDateKey(today);
-      const parsedInitial = initialPickerDate
-        ? parseIsoDate(initialPickerDate)
-        : undefined;
-      let candidateKey = parsedInitial
-        ? toIsoDate(
-            parsedInitial.year,
-            parsedInitial.monthIndex,
-            parsedInitial.day,
-          )
-        : todayKey;
-
-      if (candidateKey < resolvedMin) candidateKey = resolvedMin;
-      if (candidateKey > resolvedMax) candidateKey = resolvedMax;
-
-      return {
-        minDateKey: resolvedMin,
-        maxDateKey: resolvedMax,
-        minYear: minParts.year,
-        maxYear: maxParts.year,
-        defaultPickerParsed: parseIsoDate(candidateKey)!,
-      };
-    }, [minDate, maxDate, initialPickerDate]);
-
-  const [displayText, setDisplayText] = useState(() =>
-    formatDateDisplay(value, displayFormat),
-  );
-  const [internalError, setInternalError] = useState<string | undefined>();
-  const [pickerOpen, setPickerOpen] = useState(false);
+  const {
+    minDateKey,
+    maxDateKey,
+    minYear,
+    maxYear,
+    defaultPickerParsed,
+    displayText,
+    effectiveErrorText,
+    pickerOpen,
+    inputRef,
+    clampDraftDate,
+    handleTextInput,
+    openPicker: openSharedPicker,
+    closePicker,
+    commitIsoDate,
+  } = useDatePickerField({
+    value,
+    onChange,
+    errorText,
+    displayFormat,
+    minDate,
+    maxDate,
+    initialPickerDate,
+    invalidDateMessage,
+    outOfRangeMessage,
+    validate,
+    enabled,
+  });
 
   const [draftYear, setDraftYear] = useState(defaultPickerParsed.year);
   const [draftMonth, setDraftMonth] = useState(defaultPickerParsed.monthIndex);
   const [draftDay, setDraftDay] = useState(defaultPickerParsed.day);
-
-  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
-  const wasPickerOpenRef = useRef(false);
-
-  const blurField = () => {
-    inputRef.current?.blur();
-    Keyboard.dismiss();
-  };
-
-  useEffect(() => {
-    if (wasPickerOpenRef.current && !pickerOpen) {
-      blurField();
-      const timerId = setTimeout(blurField, 250);
-      wasPickerOpenRef.current = false;
-      return () => clearTimeout(timerId);
-    }
-    wasPickerOpenRef.current = pickerOpen;
-  }, [pickerOpen]);
-
-  useEffect(() => {
-    if (!value) {
-      setDisplayText((prev) =>
-        parseDisplayToIsoDate(prev, displayFormat) !== undefined ? "" : prev,
-      );
-      return;
-    }
-    if (parseIsoDate(value)) {
-      const expectedDisplay = formatDateDisplay(value, displayFormat);
-      setDisplayText((prev) =>
-        prev === expectedDisplay ? prev : expectedDisplay,
-      );
-    }
-  }, [value, displayFormat]);
-
-  const clampDraftDate = useCallback(
-    (year: number, monthIndex: number, day: number) => {
-      const clampedYear = Math.max(minYear, Math.min(maxYear, year));
-      const minMonth =
-        clampedYear === minYear ? Number(minDateKey.slice(5, 7)) - 1 : 0;
-      const maxMonth =
-        clampedYear === maxYear ? Number(maxDateKey.slice(5, 7)) - 1 : 11;
-      const clampedMonth = Math.max(minMonth, Math.min(maxMonth, monthIndex));
-
-      const maxDaysInMonth = getDaysInMonth(clampedYear, clampedMonth);
-      const minDay =
-        clampedYear === minYear && clampedMonth === minMonth
-          ? Number(minDateKey.slice(8, 10))
-          : 1;
-      const maxDay =
-        clampedYear === maxYear && clampedMonth === maxMonth
-          ? Math.min(maxDaysInMonth, Number(maxDateKey.slice(8, 10)))
-          : maxDaysInMonth;
-      const clampedDay = Math.max(minDay, Math.min(maxDay, day));
-
-      return { year: clampedYear, month: clampedMonth, day: clampedDay };
-    },
-    [minYear, maxYear, minDateKey, maxDateKey],
-  );
 
   const yearOptions = useMemo<WheelOption<number>[]>(() => {
     const items: WheelOption<number>[] = [];
@@ -687,62 +444,12 @@ export function AppDatePickerField({
     return items;
   }, [draftYear, draftMonth, minYear, maxYear, minDateKey, maxDateKey]);
 
-  const resolvedOutOfRangeMessage = useMemo(() => {
-    if (outOfRangeMessage) return outOfRangeMessage;
-    return `Date must be between ${formatDateDisplay(minDateKey, displayFormat)} and ${formatDateDisplay(maxDateKey, displayFormat)}`;
-  }, [outOfRangeMessage, minDateKey, maxDateKey, displayFormat]);
-
-  const handleTextInput = (raw: string) => {
-    const formatted = formatDateInputMask(raw, displayFormat);
-    setDisplayText(formatted);
-    if (formatted.length < 10) {
-      setInternalError(undefined);
-      if (value !== "") {
-        onChange("");
-      }
-      return;
-    }
-
-    const iso = parseDisplayToIsoDate(formatted, displayFormat);
-    if (!iso) {
-      setInternalError(invalidDateMessage);
-      if (value !== "") {
-        onChange("");
-      }
-      return;
-    }
-
-    if (iso < minDateKey || iso > maxDateKey) {
-      setInternalError(resolvedOutOfRangeMessage);
-      if (value !== "") {
-        onChange("");
-      }
-      return;
-    }
-
-    const customError = validate?.(iso);
-    if (customError) {
-      setInternalError(customError);
-      if (value !== "") {
-        onChange("");
-      }
-      return;
-    }
-
-    setInternalError(undefined);
-    onChange(iso);
-  };
-
   const openPicker = () => {
-    if (!enabled) return;
-    blurField();
-    const parsedValue = parseIsoDate(value);
-    const seed = parsedValue ?? defaultPickerParsed;
-    const clamped = clampDraftDate(seed.year, seed.monthIndex, seed.day);
-    setDraftYear(clamped.year);
-    setDraftMonth(clamped.month);
-    setDraftDay(clamped.day);
-    setPickerOpen(true);
+    openSharedPicker((clamped) => {
+      setDraftYear(clamped.year);
+      setDraftMonth(clamped.month);
+      setDraftDay(clamped.day);
+    });
   };
 
   const handleSelectYear = useCallback(
@@ -787,25 +494,8 @@ export function AppDatePickerField({
   );
 
   const handleConfirm = () => {
-    blurField();
-    const customError = validate?.(draftIsoDate);
-    if (customError) {
-      setInternalError(customError);
-      setDisplayText(draftDisplayDate);
-      if (value !== "") {
-        onChange("");
-      }
-      setPickerOpen(false);
-      return;
-    }
-
-    setInternalError(undefined);
-    setDisplayText(draftDisplayDate);
-    onChange(draftIsoDate);
-    setPickerOpen(false);
+    commitIsoDate(draftIsoDate);
   };
-
-  const effectiveErrorText = errorText ?? internalError;
 
   const dayColumn = (
     <WheelColumn
@@ -857,62 +547,26 @@ export function AppDatePickerField({
         : [monthColumn, dayColumn, yearColumn];
 
   return (
-    <View style={[styles.wrapper, style]}>
-      <AppTextField
-        value={displayText}
-        onChangeText={handleTextInput}
-        label={label}
-        hintText={hintText ?? displayFormat}
-        keyboardType="number-pad"
-        maxLength={10}
-        enabled={enabled}
-        errorText={effectiveErrorText}
-        labelBackgroundColor={labelBackgroundColor}
-        inputRef={inputRef}
-        testID={testID}
-        accessibilityLabel={accessibilityLabel}
-        suffixIcon={
-          <Pressable
-            onPress={openPicker}
-            disabled={!enabled}
-            hitSlop={8}
-            accessibilityRole="button"
-            {...testProps(
-              testID ? `${testID}_toggle_btn` : undefined,
-              `Open ${label} calendar`,
-            )}
-            style={({ pressed }) => [
-              styles.calendarBtn,
-              (pickerOpen || pressed) && {
-                backgroundColor: colors.primaryContainer,
-              },
-            ]}
-          >
-            <AppIcon
-              name="calendar-month-outline"
-              size={20}
-              color={
-                pickerOpen ? colors.onPrimaryContainer : colors.onSurfaceVariant
-              }
-            />
-          </Pressable>
-        }
-      />
-
-      {helperText && !effectiveErrorText ? (
-        <AppText
-          variant="bodySmall"
-          color="onSurfaceVariant"
-          testID={testID ? `${testID}_helper` : undefined}
-          style={styles.helperText}
-        >
-          {helperText}
-        </AppText>
-      ) : null}
-
+    <DatePickerInputShell
+      displayText={displayText}
+      onChangeText={handleTextInput}
+      label={label}
+      hintText={hintText}
+      displayFormat={displayFormat}
+      helperText={helperText}
+      effectiveErrorText={effectiveErrorText}
+      enabled={enabled}
+      labelBackgroundColor={labelBackgroundColor}
+      inputRef={inputRef}
+      pickerOpen={pickerOpen}
+      onOpenPicker={openPicker}
+      style={style}
+      testID={testID}
+      accessibilityLabel={accessibilityLabel}
+    >
       <AppBottomSheet
         visible={pickerOpen}
-        onClose={() => setPickerOpen(false)}
+        onClose={closePicker}
         title={pickerTitle ?? label}
         testID={testID ? `${testID}_picker` : undefined}
       >
@@ -968,7 +622,7 @@ export function AppDatePickerField({
           <AppButton
             label={cancelLabel}
             variant="outlined"
-            onPress={() => setPickerOpen(false)}
+            onPress={closePicker}
             style={styles.footerButton}
             testID={testID ? `${testID}_cancel` : undefined}
           />
@@ -982,25 +636,11 @@ export function AppDatePickerField({
           />
         </View>
       </AppBottomSheet>
-    </View>
+    </DatePickerInputShell>
   );
 }
 
 const styles = StyleSheet.create({
-  wrapper: {
-    width: "100%",
-  },
-  calendarBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  helperText: {
-    marginTop: 4,
-    marginLeft: 4,
-  },
   summaryCard: {
     flexDirection: "row",
     alignItems: "center",
