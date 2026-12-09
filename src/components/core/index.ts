@@ -18,10 +18,10 @@ export {
 } from "./date-picker-shared";
 export {
   type AndroidNativeDatePickerVariant,
-  AppNativeDatePickerField,
-  type AppNativeDatePickerFieldProps,
+  AppDatePickerField,
+  type AppDatePickerFieldProps,
   type IosNativeDatePickerStyle,
-} from "./app-native-date-picker-field";
+} from "./app-date-picker-field";
 export { AppEmptyState, type AppEmptyStateProps } from "./app-empty-state";
 export { AppHeader, type AppHeaderProps } from "./app-header";
 export { AppIcon, type AppIconName, type AppIconProps } from "./app-icon";

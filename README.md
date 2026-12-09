@@ -130,9 +130,9 @@ The template supports **Light**, **Dark**, and **System** appearance modes (`The
 ## Core Components & Screens
 
 - **Screens (`src/app/`):** `login.tsx`, `(tabs)/index.tsx` (Home), `(tabs)/explore.tsx` (interactive component showcase), and `(tabs)/profile.tsx` (Profile).
-- **Core UI (`src/components/core/`):** `AppButton`, `AppText`, `AppTextField`, `AppNativeDatePickerField`, `AppSwitch`, `AppHeader`, `AppSearchHeader`, `AppListCard`, `AppBannerCard`, `AppEmptyState`, `AppBottomSheet`, `AppAvatar`, `AppSegmentedSwitcher`, `ThemeSwitcher`, `ThemePresetSwitcher`, `SnackbarProvider` / `useSnackbar`, `PlaceholderScreen`, `HeaderActions`, and `AppIcon`.
+- **Core UI (`src/components/core/`):** `AppButton`, `AppText`, `AppTextField`, `AppDatePickerField`, `AppSwitch`, `AppHeader`, `AppSearchHeader`, `AppListCard`, `AppBannerCard`, `AppEmptyState`, `AppBottomSheet`, `AppAvatar`, `AppSegmentedSwitcher`, `ThemeSwitcher`, `ThemePresetSwitcher`, `SnackbarProvider` / `useSnackbar`, `PlaceholderScreen`, `HeaderActions`, and `AppIcon`.
 
-### `AppNativeDatePickerField`
+### `AppDatePickerField`
 
 Combines masked keyboard input, bounds/validation logic, and normalized ISO `YYYY-MM-DD` state (via `src/components/core/date-picker-shared.tsx`) with platform-native date picker UI per OS:
 

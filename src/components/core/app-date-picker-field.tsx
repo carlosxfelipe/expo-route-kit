@@ -17,7 +17,7 @@ export type {
   IosNativeDatePickerStyle,
 } from "./native-date-picker/types";
 
-export interface AppNativeDatePickerFieldProps extends BaseDatePickerFieldProps {
+export interface AppDatePickerFieldProps extends BaseDatePickerFieldProps {
   /** SwiftUI DatePicker presentation style on iOS. Defaults to `"graphical"`. */
   iosPickerStyle?: IosNativeDatePickerStyle;
   /** Material 3 DatePickerDialog display mode on Android. Defaults to `"picker"`. */
@@ -29,7 +29,7 @@ export interface AppNativeDatePickerFieldProps extends BaseDatePickerFieldProps 
  * date picker (`@expo/ui/jetpack-compose` on Android, `@expo/ui/swift-ui` on iOS,
  * and a themed Material 3 calendar modal on Web). Always stores and emits ISO `YYYY-MM-DD`.
  */
-export function AppNativeDatePickerField({
+export function AppDatePickerField({
   value,
   onChange,
   label = "Date",
@@ -53,7 +53,7 @@ export function AppNativeDatePickerField({
   style,
   testID,
   accessibilityLabel,
-}: AppNativeDatePickerFieldProps) {
+}: AppDatePickerFieldProps) {
   const {
     minDateKey,
     maxDateKey,

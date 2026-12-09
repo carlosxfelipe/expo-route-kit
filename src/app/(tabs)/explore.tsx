@@ -7,10 +7,10 @@ import {
   AppBannerCard,
   AppBottomSheet,
   AppButton,
+  AppDatePickerField,
   AppEmptyState,
   AppHeader,
   AppListCard,
-  AppNativeDatePickerField,
   AppSearchHeader,
   AppSegmentedSwitcher,
   AppSwitch,
@@ -53,7 +53,7 @@ export default function ExploreScreen() {
   const [searchQuery, setSearchQuery] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [selectedNativeDate, setSelectedNativeDate] = useState("");
+  const [selectedDate, setSelectedDate] = useState("");
   const [sheetVisible, setSheetVisible] = useState(false);
   const [selectedView, setSelectedView] = useState<"Day" | "Week" | "Month">(
     "Day",
@@ -272,22 +272,22 @@ export default function ExploreScreen() {
         />
 
         <View style={styles.sectionGap} />
-        <SectionTitle title="AppNativeDatePickerField" />
-        <AppNativeDatePickerField
-          value={selectedNativeDate}
-          onChange={setSelectedNativeDate}
-          label="Native Event Date"
-          testID={testIds.explore.nativeDatePickerInput}
+        <SectionTitle title="AppDatePickerField" />
+        <AppDatePickerField
+          value={selectedDate}
+          onChange={setSelectedDate}
+          label="Event Date"
+          testID={testIds.explore.datePickerInput}
         />
-        {selectedNativeDate ? (
+        {selectedDate ? (
           <AppText
             variant="bodySmall"
             color="onSurfaceVariant"
-            testID={testIds.explore.selectedNativeDateText}
-            accessibilityLabel={`Selected native ISO date: ${selectedNativeDate}`}
+            testID={testIds.explore.selectedDateText}
+            accessibilityLabel={`Selected ISO date: ${selectedDate}`}
             style={styles.helperText}
           >
-            {`Selected ISO date: ${selectedNativeDate}`}
+            {`Selected ISO date: ${selectedDate}`}
           </AppText>
         ) : null}
 

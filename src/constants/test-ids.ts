@@ -24,7 +24,7 @@
  * - AppSearchHeader:       `${testID}_wrapper`, `${testID}_clear`
  * - AppTextField:          `${testID}_wrapper`, `${testID}_container`,
  *                          `${testID}_toggle_visibility`, `${testID}_error`
- * - AppNativeDatePickerField: `${testID}_toggle_btn`, `${testID}_helper`,
+ * - AppDatePickerField:    `${testID}_toggle_btn`, `${testID}_helper`,
  *                          `${testID}_picker`, `${testID}_backdrop`,
  *                          `${testID}_prev_month`, `${testID}_next_month`,
  *                          `${testID}_day_*`, `${testID}_cancel`, `${testID}_confirm` (Web fallback)
@@ -91,8 +91,8 @@ export const testIds = {
     emptyStateActionButton: "btn_explore_empty_action",
     usernameInput: "input_explore_username",
     passwordInput: "input_explore_password",
-    nativeDatePickerInput: "input_explore_native_date",
-    selectedNativeDateText: "txt_explore_selected_native_date",
+    datePickerInput: "input_explore_date",
+    selectedDateText: "txt_explore_selected_date",
     openBottomSheetButton: "btn_explore_open_sheet",
     quickActionsSheet: "sheet_explore_quick_actions",
     sheetShareCard: "btn_explore_sheet_share",
