@@ -14,6 +14,7 @@ import {
 import {
   buttonStyle,
   datePickerStyle,
+  environment,
   font,
   padding,
   presentationDragIndicator,
@@ -37,6 +38,7 @@ export function PlatformDatePicker({
   confirmLabel,
   cancelLabel,
   iosPickerStyle,
+  iosLocale,
   onConfirm,
   onDismiss,
 }: PlatformDatePickerProps) {
@@ -80,13 +82,15 @@ export function PlatformDatePicker({
             <HStack alignment="center">
               <Button role="cancel" label={cancelLabel} onPress={onDismiss} />
               <Spacer />
-              <Text
-                modifiers={[
-                  font({ textStyle: "headline", weight: "semibold" }),
-                ]}
-              >
-                {title}
-              </Text>
+              {title ? (
+                <Text
+                  modifiers={[
+                    font({ textStyle: "headline", weight: "semibold" }),
+                  ]}
+                >
+                  {title}
+                </Text>
+              ) : null}
               <Spacer />
               <Button
                 label={confirmLabel}
@@ -110,6 +114,7 @@ export function PlatformDatePicker({
               modifiers={[
                 datePickerStyle(iosPickerStyle),
                 tint(colors.primary),
+                ...(iosLocale ? [environment("locale", iosLocale)] : []),
               ]}
             />
           </VStack>

@@ -20,6 +20,8 @@ export type {
 export interface AppDatePickerFieldProps extends BaseDatePickerFieldProps {
   /** SwiftUI DatePicker presentation style on iOS. Defaults to `"graphical"`. */
   iosPickerStyle?: IosNativeDatePickerStyle;
+  /** Locale identifier passed to SwiftUI `DatePicker` on iOS. Defaults to `"en_US"`. */
+  iosLocale?: string;
   /** Material 3 DatePickerDialog display mode on Android. Defaults to `"picker"`. */
   androidVariant?: AndroidNativeDatePickerVariant;
 }
@@ -49,6 +51,7 @@ export function AppDatePickerField({
   enabled = true,
   labelBackgroundColor,
   iosPickerStyle = "graphical",
+  iosLocale = "en_US",
   androidVariant = "picker",
   style,
   testID,
@@ -115,6 +118,7 @@ export function AppDatePickerField({
         confirmLabel={confirmLabel}
         cancelLabel={cancelLabel}
         iosPickerStyle={iosPickerStyle}
+        iosLocale={iosLocale}
         androidVariant={androidVariant}
         onConfirm={commitIsoDate}
         onDismiss={closePicker}

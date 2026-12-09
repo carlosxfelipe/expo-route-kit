@@ -10,6 +10,7 @@ export interface PlatformDatePickerProps {
   confirmLabel: string;
   cancelLabel: string;
   iosPickerStyle: IosNativeDatePickerStyle;
+  iosLocale?: string;
   androidVariant: AndroidNativeDatePickerVariant;
   onConfirm: (isoDate: string) => void;
   onDismiss: () => void;
