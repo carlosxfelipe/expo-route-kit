@@ -1,13 +1,6 @@
 import { useNavigation, usePreventRemove } from "expo-router";
 import { useState } from "react";
-import {
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  View,
-} from "react-native";
+import { Alert, Platform, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useAuthSession } from "@/auth";
@@ -16,6 +9,7 @@ import {
   AppIcon,
   AppText,
   AppTextField,
+  KeyboardAvoidingScrollView,
   useSnackbar,
 } from "@/components/core";
 import { testIds, viewTestProps } from "@/constants/test-ids";
@@ -135,73 +129,64 @@ export default function LoginScreen() {
       {...viewTestProps(testIds.login.screen)}
       style={[styles.safeArea, { backgroundColor: colors.surface }]}
     >
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-        style={styles.flex}
+      <KeyboardAvoidingScrollView
+        {...viewTestProps(testIds.login.scroll)}
+        contentContainerStyle={styles.scrollContent}
       >
-        <ScrollView
-          {...viewTestProps(testIds.login.scroll)}
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={styles.scrollContent}
-        >
-          <View style={styles.formCard}>
-            <LoginHeader />
-            <View style={styles.spacer32} />
-            <AppTextField
-              value={email}
-              onChangeText={handleEmailChange}
-              label="Email"
-              prefixIcon="email-outline"
-              keyboardType="email-address"
-              returnKeyType="next"
-              autoComplete="email"
-              autoCapitalize="none"
-              errorText={emailError}
-              testID={testIds.login.emailInput}
-            />
-            <View style={styles.spacer16} />
-            <AppTextField
-              value={password}
-              onChangeText={handlePasswordChange}
-              label="Password"
-              prefixIcon="lock-outline"
-              obscureText
-              enableVisibilityToggle
-              returnKeyType="done"
-              autoComplete="password"
-              errorText={passwordError}
-              onSubmitEditing={handleSubmit}
-              testID={testIds.login.passwordInput}
-            />
-            <View style={styles.spacer24} />
-            <AppButton
-              label="Sign in"
-              rightIcon="arrow-right"
-              fullWidth
-              height={52}
-              onPress={handleSubmit}
-              testID={testIds.login.signInButton}
-            />
-            <View style={styles.spacer12} />
-            <AppButton
-              label="Create account"
-              variant="text"
-              fullWidth
-              onPress={() => showSnackbar("Create account flow not configured")}
-              testID={testIds.login.createAccountButton}
-            />
-          </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+        <View style={styles.formCard}>
+          <LoginHeader />
+          <View style={styles.spacer32} />
+          <AppTextField
+            value={email}
+            onChangeText={handleEmailChange}
+            label="Email"
+            prefixIcon="email-outline"
+            keyboardType="email-address"
+            returnKeyType="next"
+            autoComplete="email"
+            autoCapitalize="none"
+            errorText={emailError}
+            testID={testIds.login.emailInput}
+          />
+          <View style={styles.spacer16} />
+          <AppTextField
+            value={password}
+            onChangeText={handlePasswordChange}
+            label="Password"
+            prefixIcon="lock-outline"
+            obscureText
+            enableVisibilityToggle
+            returnKeyType="done"
+            autoComplete="password"
+            errorText={passwordError}
+            onSubmitEditing={handleSubmit}
+            testID={testIds.login.passwordInput}
+          />
+          <View style={styles.spacer24} />
+          <AppButton
+            label="Sign in"
+            rightIcon="arrow-right"
+            fullWidth
+            height={52}
+            onPress={handleSubmit}
+            testID={testIds.login.signInButton}
+          />
+          <View style={styles.spacer12} />
+          <AppButton
+            label="Create account"
+            variant="text"
+            fullWidth
+            onPress={() => showSnackbar("Create account flow not configured")}
+            testID={testIds.login.createAccountButton}
+          />
+        </View>
+      </KeyboardAvoidingScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   safeArea: {
-    flex: 1,
-  },
-  flex: {
     flex: 1,
   },
   scrollContent: {

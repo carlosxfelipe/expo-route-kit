@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
@@ -16,6 +16,7 @@ import {
   AppSwitch,
   AppText,
   AppTextField,
+  KeyboardAvoidingScrollView,
   type SegmentedSwitcherOption,
   useSnackbar,
 } from "@/components/core";
@@ -84,7 +85,7 @@ export default function ExploreScreen() {
       style={[styles.screen, { backgroundColor: colors.surface }]}
     >
       <AppHeader title="Explore" testID={testIds.explore.header} />
-      <ScrollView
+      <KeyboardAvoidingScrollView
         {...viewTestProps(testIds.explore.scroll)}
         contentContainerStyle={[
           styles.content,
@@ -94,7 +95,6 @@ export default function ExploreScreen() {
             paddingBottom: 28 + insets.bottom,
           },
         ]}
-        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
         <SectionTitle title="AppButton Variants" />
@@ -357,7 +357,7 @@ export default function ExploreScreen() {
         >
           {`Selected layout: ${selectedLayout}`}
         </AppText>
-      </ScrollView>
+      </KeyboardAvoidingScrollView>
 
       <AppBottomSheet
         visible={sheetVisible}

@@ -21,6 +21,7 @@ import { useAppTheme } from "@/theme";
 
 import { AppIcon } from "./app-icon";
 import { AppText } from "./app-text";
+import { useKeyboardAutoScroll } from "./keyboard-scroll";
 
 export interface AppBottomSheetProps {
   visible: boolean;
@@ -47,6 +48,7 @@ export function AppBottomSheet({
   const { height: windowHeight } = useWindowDimensions();
   const offscreenY = Math.max(windowHeight, 500);
 
+  const { scrollRef, scrollViewProps } = useKeyboardAutoScroll();
   const [rendered, setRendered] = useState(visible);
   const backdropOpacity = useRef(new Animated.Value(visible ? 1 : 0)).current;
   const sheetTranslateY = useRef(
@@ -130,7 +132,7 @@ export function AppBottomSheet({
       onRequestClose={onClose}
     >
       <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior={Platform.OS === "web" ? undefined : "padding"}
         style={styles.overlay}
       >
         <Animated.View
@@ -174,9 +176,11 @@ export function AppBottomSheet({
             </View>
           ) : null}
           <ScrollView
+            ref={scrollRef}
             bounces={false}
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={styles.body}
+            {...scrollViewProps}
           >
             {title ? (
               <View style={styles.headerRow}>

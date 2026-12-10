@@ -47,6 +47,11 @@ export {
 export { AppTextField, type AppTextFieldProps } from "./app-text-field";
 export { HeaderActions, type HeaderActionsProps } from "./header-actions";
 export {
+  KeyboardAvoidingScrollView,
+  type KeyboardAvoidingScrollViewProps,
+  useKeyboardAutoScroll,
+} from "./keyboard-scroll";
+export {
   PlaceholderScreen,
   type PlaceholderScreenProps,
 } from "./placeholder-screen";
