@@ -53,6 +53,7 @@ export function IosNativeTabs({ colors, tabs }: NativeTabsLayoutProps) {
   return (
     <NativeTabsShell
       tabs={tabs}
+      sidebarAdaptable
       backgroundColor={resolvedColors.surfaceContainerLow}
       iconColor={{
         default: resolvedColors.onSurfaceVariant,
