@@ -131,15 +131,7 @@ The template supports **Light**, **Dark**, and **System** appearance modes (`The
 
 - **Screens (`src/app/`):** `login.tsx`, `(tabs)/(home)/` (Home), `(tabs)/explore/` (interactive component showcase), and `(tabs)/profile/` (Profile).
 - **Platform Headers (`src/layouts/native-stack-options.ts`):** on iOS, all three tab sub-stacks (`(home)`, `explore`, `profile`) use a native `<Stack>` header (`headerLargeTitleEnabled`, `headerTransparent`, Liquid Glass / soft scroll-edge blur) with `contentInsetAdjustmentBehavior="automatic"` on scrollable views; Android and Web keep `<AppHeader />`.
-- **Core UI (`src/components/core/`):** `AppButton`, `AppText`, `AppTextField`, `AppDatePickerField`, `AppSwitch`, `AppHeader`, `AppSearchHeader`, `AppListCard`, `AppBannerCard`, `AppEmptyState`, `AppBottomSheet`, `AppAvatar`, `AppSegmentedSwitcher`, `ThemeSwitcher`, `ThemePresetSwitcher`, `SnackbarProvider` / `useSnackbar`, `PlaceholderScreen`, `HeaderActions`, and `AppIcon`.
-
-### `AppDatePickerField`
-
-Combines masked keyboard input, bounds/validation logic, and normalized ISO `YYYY-MM-DD` state (via `src/components/core/date-picker-shared.tsx`) with platform-native date picker UI per OS:
-
-- **Android:** Material 3 `DatePickerDialog` (`@expo/ui/jetpack-compose`).
-- **iOS:** SwiftUI `BottomSheet` + `DatePicker` (`@expo/ui/swift-ui`).
-- **Web:** themed Material 3 calendar modal fallback matching `useAppTheme()`.
+- **Core UI (`src/components/core/`):** `AppButton`, `AppText`, `AppTextField`, `AppSwitch`, `AppHeader`, `AppSearchHeader`, `AppListCard`, `AppBannerCard`, `AppEmptyState`, `AppBottomSheet`, `AppAvatar`, `AppSegmentedSwitcher`, `ThemeSwitcher`, `ThemePresetSwitcher`, `SnackbarProvider` / `useSnackbar`, `PlaceholderScreen`, `HeaderActions`, and `AppIcon`.
 
 ## E2E Testing with Maestro
 

@@ -7,7 +7,6 @@ import {
   AppBannerCard,
   AppBottomSheet,
   AppButton,
-  AppDatePickerField,
   AppEmptyState,
   AppHeader,
   AppListCard,
@@ -52,10 +51,7 @@ function ExploreSearchSection() {
     <>
       <SectionTitle title="AppSearchHeader" />
       <View
-        style={[
-          styles.searchContainer,
-          { borderColor: colors.outlineVariant },
-        ]}
+        style={[styles.searchContainer, { borderColor: colors.outlineVariant }]}
       >
         <AppSearchHeader
           value={searchQuery}
@@ -117,7 +113,6 @@ export default function ExploreScreen() {
 
   const [isLoading, setIsLoading] = useState(false);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
-  const [selectedDate, setSelectedDate] = useState("");
   const [sheetVisible, setSheetVisible] = useState(false);
   const [selectedView, setSelectedView] = useState<"Day" | "Week" | "Month">(
     "Day",
@@ -293,26 +288,6 @@ export default function ExploreScreen() {
 
         <View style={styles.sectionGap} />
         <ExploreTextFieldSection />
-
-        <View style={styles.sectionGap} />
-        <SectionTitle title="AppDatePickerField" />
-        <AppDatePickerField
-          value={selectedDate}
-          onChange={setSelectedDate}
-          label="Event Date"
-          testID={testIds.explore.datePickerInput}
-        />
-        {selectedDate ? (
-          <AppText
-            variant="bodySmall"
-            color="onSurfaceVariant"
-            testID={testIds.explore.selectedDateText}
-            accessibilityLabel={`Selected ISO date: ${selectedDate}`}
-            style={styles.helperText}
-          >
-            {`Selected ISO date: ${selectedDate}`}
-          </AppText>
-        ) : null}
 
         <View style={styles.sectionGap} />
         <SectionTitle title="AppBottomSheet" />
