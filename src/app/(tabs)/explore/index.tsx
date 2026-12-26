@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
@@ -44,16 +44,79 @@ function SectionTitle({ title }: { title: string }) {
   );
 }
 
+function ExploreSearchSection() {
+  const { colors } = useAppTheme();
+  const [searchQuery, setSearchQuery] = useState("");
+
+  return (
+    <>
+      <SectionTitle title="AppSearchHeader" />
+      <View
+        style={[
+          styles.searchContainer,
+          { borderColor: colors.outlineVariant },
+        ]}
+      >
+        <AppSearchHeader
+          value={searchQuery}
+          hintText="Try searching..."
+          onChanged={setSearchQuery}
+          testID={testIds.explore.searchHeader}
+        />
+      </View>
+      {searchQuery.length > 0 ? (
+        <AppText
+          variant="bodySmall"
+          color="onSurfaceVariant"
+          testID={testIds.explore.searchQueryText}
+          accessibilityLabel={`Query: "${searchQuery}"`}
+          style={styles.helperText}
+        >
+          {`Query: "${searchQuery}"`}
+        </AppText>
+      ) : null}
+    </>
+  );
+}
+
+function ExploreTextFieldSection() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  return (
+    <>
+      <SectionTitle title="AppTextField" />
+      <AppTextField
+        value={username}
+        onChangeText={setUsername}
+        label="Username"
+        hintText="Enter your handle"
+        prefixIcon="at"
+        autoCapitalize="none"
+        testID={testIds.explore.usernameInput}
+      />
+      <View style={styles.itemGap12} />
+      <AppTextField
+        value={password}
+        onChangeText={setPassword}
+        label="Password"
+        prefixIcon="lock-outline"
+        obscureText
+        enableVisibilityToggle
+        testID={testIds.explore.passwordInput}
+      />
+    </>
+  );
+}
+
 export default function ExploreScreen() {
   const { colors } = useAppTheme();
   const { showSnackbar } = useSnackbar();
   const insets = useSafeAreaInsets();
+  const isIos = Platform.OS === "ios";
 
   const [isLoading, setIsLoading] = useState(false);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
   const [sheetVisible, setSheetVisible] = useState(false);
   const [selectedView, setSelectedView] = useState<"Day" | "Week" | "Month">(
@@ -84,15 +147,18 @@ export default function ExploreScreen() {
       {...viewTestProps(testIds.explore.screen)}
       style={[styles.screen, { backgroundColor: colors.surface }]}
     >
-      <AppHeader title="Explore" testID={testIds.explore.header} />
+      {isIos ? null : (
+        <AppHeader title="Explore" testID={testIds.explore.header} />
+      )}
       <KeyboardAvoidingScrollView
         {...viewTestProps(testIds.explore.scroll)}
+        contentInsetAdjustmentBehavior={isIos ? "automatic" : undefined}
         contentContainerStyle={[
           styles.content,
           {
             paddingLeft: 16 + insets.left,
             paddingRight: 16 + insets.right,
-            paddingBottom: 28 + insets.bottom,
+            paddingBottom: isIos ? 28 : 28 + insets.bottom,
           },
         ]}
         showsVerticalScrollIndicator={false}
@@ -164,31 +230,7 @@ export default function ExploreScreen() {
         />
 
         <View style={styles.sectionGap} />
-        <SectionTitle title="AppSearchHeader" />
-        <View
-          style={[
-            styles.searchContainer,
-            { borderColor: colors.outlineVariant },
-          ]}
-        >
-          <AppSearchHeader
-            value={searchQuery}
-            hintText="Try searching..."
-            onChanged={setSearchQuery}
-            testID={testIds.explore.searchHeader}
-          />
-        </View>
-        {searchQuery.length > 0 ? (
-          <AppText
-            variant="bodySmall"
-            color="onSurfaceVariant"
-            testID={testIds.explore.searchQueryText}
-            accessibilityLabel={`Query: "${searchQuery}"`}
-            style={styles.helperText}
-          >
-            {`Query: "${searchQuery}"`}
-          </AppText>
-        ) : null}
+        <ExploreSearchSection />
 
         <View style={styles.sectionGap} />
         <SectionTitle title="AppListCard" />
@@ -250,26 +292,7 @@ export default function ExploreScreen() {
         />
 
         <View style={styles.sectionGap} />
-        <SectionTitle title="AppTextField" />
-        <AppTextField
-          value={username}
-          onChangeText={setUsername}
-          label="Username"
-          hintText="Enter your handle"
-          prefixIcon="at"
-          autoCapitalize="none"
-          testID={testIds.explore.usernameInput}
-        />
-        <View style={styles.itemGap12} />
-        <AppTextField
-          value={password}
-          onChangeText={setPassword}
-          label="Password"
-          prefixIcon="lock-outline"
-          obscureText
-          enableVisibilityToggle
-          testID={testIds.explore.passwordInput}
-        />
+        <ExploreTextFieldSection />
 
         <View style={styles.sectionGap} />
         <SectionTitle title="AppDatePickerField" />

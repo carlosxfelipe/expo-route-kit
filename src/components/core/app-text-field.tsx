@@ -102,13 +102,10 @@ export function AppTextField({
   }, [obscureText]);
 
   useEffect(() => {
-    if (value !== undefined) {
-      setInternalText(value);
-      if (value.length === 0) {
-        setIsAutofilled(false);
-      }
+    if (value === "" && isAutofilled) {
+      setIsAutofilled(false);
     }
-  }, [value]);
+  }, [value, isAutofilled]);
 
   const currentValue = value ?? internalText;
   const isMultiline = multiline && !isObscured;
@@ -156,7 +153,7 @@ export function AppTextField({
       : colors.onSurfaceVariant;
 
   const handleChangeText = (next: string) => {
-    if (next.length === 0) {
+    if (next.length === 0 && isAutofilled) {
       setIsAutofilled(false);
     }
     if (value === undefined) {
