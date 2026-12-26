@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuthSession } from "@/auth";
@@ -29,6 +29,7 @@ export default function ProfileScreen() {
   const { signOut } = useAuthSession();
   const { showSnackbar } = useSnackbar();
   const insets = useSafeAreaInsets();
+  const isIos = Platform.OS === "ios";
 
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [appearanceSheetVisible, setAppearanceSheetVisible] = useState(false);
@@ -39,16 +40,19 @@ export default function ProfileScreen() {
       {...viewTestProps(testIds.profile.screen)}
       style={[styles.screen, { backgroundColor: colors.surface }]}
     >
-      <AppHeader title="Profile" testID={testIds.profile.header} />
+      {isIos ? null : (
+        <AppHeader title="Profile" testID={testIds.profile.header} />
+      )}
 
       <ScrollView
         {...viewTestProps(testIds.profile.scroll)}
+        contentInsetAdjustmentBehavior={isIos ? "automatic" : undefined}
         contentContainerStyle={[
           styles.content,
           {
             paddingLeft: 16 + insets.left,
             paddingRight: 16 + insets.right,
-            paddingBottom: 24 + insets.bottom,
+            paddingBottom: isIos ? 24 : 24 + insets.bottom,
           },
         ]}
         showsVerticalScrollIndicator={false}

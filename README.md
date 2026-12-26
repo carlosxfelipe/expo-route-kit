@@ -129,7 +129,8 @@ The template supports **Light**, **Dark**, and **System** appearance modes (`The
 
 ## Core Components & Screens
 
-- **Screens (`src/app/`):** `login.tsx`, `(tabs)/index.tsx` (Home), `(tabs)/explore.tsx` (interactive component showcase), and `(tabs)/profile.tsx` (Profile).
+- **Screens (`src/app/`):** `login.tsx`, `(tabs)/(home)/` (Home), `(tabs)/explore/` (interactive component showcase), and `(tabs)/profile/` (Profile).
+- **Platform Headers (`src/layouts/native-stack-options.ts`):** on iOS, all three tab sub-stacks (`(home)`, `explore`, `profile`) use a native `<Stack>` header (`headerLargeTitleEnabled`, `headerTransparent`, Liquid Glass / soft scroll-edge blur) with `contentInsetAdjustmentBehavior="automatic"` on scrollable views; Android and Web keep `<AppHeader />`.
 - **Core UI (`src/components/core/`):** `AppButton`, `AppText`, `AppTextField`, `AppDatePickerField`, `AppSwitch`, `AppHeader`, `AppSearchHeader`, `AppListCard`, `AppBannerCard`, `AppEmptyState`, `AppBottomSheet`, `AppAvatar`, `AppSegmentedSwitcher`, `ThemeSwitcher`, `ThemePresetSwitcher`, `SnackbarProvider` / `useSnackbar`, `PlaceholderScreen`, `HeaderActions`, and `AppIcon`.
 
 ### `AppDatePickerField`

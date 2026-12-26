@@ -1,6 +1,6 @@
-import { useRouter } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
@@ -46,29 +46,43 @@ export default function HomeScreen() {
   const { showSnackbar } = useSnackbar();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const isIos = Platform.OS === "ios";
 
   return (
     <View
       {...viewTestProps(testIds.home.screen)}
       style={[styles.screen, { backgroundColor: colors.surface }]}
     >
-      <AppHeader
-        title="Home"
-        rightIcon="bell-outline"
-        rightIconTooltip="Notifications"
-        rightIconBadgeCount={3}
-        onRightIconPress={() => showSnackbar("3 new notifications")}
-        testID={testIds.home.header}
-        rightIconTestID={testIds.home.notificationsButton}
-      />
+      {isIos ? (
+        <Stack.Toolbar placement="right">
+          <Stack.Toolbar.Button
+            icon="bell"
+            accessibilityLabel="Notifications"
+            onPress={() => showSnackbar("3 new notifications")}
+          >
+            <Stack.Toolbar.Badge>3</Stack.Toolbar.Badge>
+          </Stack.Toolbar.Button>
+        </Stack.Toolbar>
+      ) : (
+        <AppHeader
+          title="Home"
+          rightIcon="bell-outline"
+          rightIconTooltip="Notifications"
+          rightIconBadgeCount={3}
+          onRightIconPress={() => showSnackbar("3 new notifications")}
+          testID={testIds.home.header}
+          rightIconTestID={testIds.home.notificationsButton}
+        />
+      )}
       <ScrollView
         {...viewTestProps(testIds.home.scroll)}
+        contentInsetAdjustmentBehavior={isIos ? "automatic" : undefined}
         contentContainerStyle={[
           styles.content,
           {
             paddingLeft: 16 + insets.left,
             paddingRight: 16 + insets.right,
-            paddingBottom: 24 + insets.bottom,
+            paddingBottom: isIos ? 24 : 24 + insets.bottom,
           },
         ]}
         showsVerticalScrollIndicator={false}

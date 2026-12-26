@@ -18,7 +18,7 @@ export interface TabItem {
 
 const TABS: readonly TabItem[] = [
   {
-    name: "index",
+    name: "(home)",
     title: "Home",
     testID: testIds.tabs.home,
     accessibilityLabel: "Home",
