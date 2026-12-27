@@ -90,7 +90,13 @@ export function useWebAutofillDetection(
     };
 
     node.addEventListener("animationstart", handleAnimationStart);
+    const rafId = requestAnimationFrame(() => {
+      if (isElementAutofilled(node)) {
+        onAutofillChange(true);
+      }
+    });
     return () => {
+      cancelAnimationFrame(rafId);
       node.removeEventListener("animationstart", handleAnimationStart);
     };
   }, [inputRef, onAutofillChange]);

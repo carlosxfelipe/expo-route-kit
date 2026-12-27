@@ -101,8 +101,19 @@ export function AppTextField({
     setIsObscured(obscureText);
   }, [obscureText]);
 
+  const prevValueRef = useRef(value);
+
   useEffect(() => {
-    if (value === "" && isAutofilled) {
+    const prevValue = prevValueRef.current;
+    prevValueRef.current = value;
+
+    // Only clear autofill state when a non-empty controlled value is cleared to "".
+    if (
+      prevValue !== undefined &&
+      prevValue !== "" &&
+      value === "" &&
+      isAutofilled
+    ) {
       setIsAutofilled(false);
     }
   }, [value, isAutofilled]);
