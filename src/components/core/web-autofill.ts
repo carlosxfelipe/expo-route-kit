@@ -1,9 +1,9 @@
 import { type RefObject, useEffect } from "react";
 import { Platform } from "react-native";
 
-const STYLE_ELEMENT_ID = "app-web-autofill-style";
+export const WEB_AUTOFILL_STYLE_ID = "app-web-autofill-style";
 
-const AUTOFILL_CSS = `
+export const AUTOFILL_CSS = `
 @keyframes app-autofill-start {
   from {}
   to {}
@@ -31,6 +31,20 @@ textarea[data-app-input="true"]:not(:-webkit-autofill) {
   animation-name: app-autofill-cancel;
   animation-duration: 1ms;
 }
+[data-app-field="true"]:has(input[data-app-input="true"]:-webkit-autofill) [data-app-label="true"],
+[data-app-field="true"]:has(textarea[data-app-input="true"]:-webkit-autofill) [data-app-label="true"] {
+  top: -9px !important;
+  left: 10px !important;
+}
+[data-app-field="true"]:has(input[data-app-input="true"]:-webkit-autofill) [data-app-label-text="true"],
+[data-app-field="true"]:has(textarea[data-app-input="true"]:-webkit-autofill) [data-app-label-text="true"] {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+[data-app-field="true"]:has(input[data-app-input="true"]:-webkit-autofill) [data-app-cutout="true"],
+[data-app-field="true"]:has(textarea[data-app-input="true"]:-webkit-autofill) [data-app-cutout="true"] {
+  opacity: 1 !important;
+}
 `;
 
 function isElementAutofilled(el: Element): boolean {
@@ -49,11 +63,11 @@ export function ensureWebAutofillStyle() {
   if (Platform.OS !== "web" || typeof document === "undefined") {
     return;
   }
-  if (document.getElementById(STYLE_ELEMENT_ID)) {
+  if (document.getElementById(WEB_AUTOFILL_STYLE_ID)) {
     return;
   }
   const styleEl = document.createElement("style");
-  styleEl.id = STYLE_ELEMENT_ID;
+  styleEl.id = WEB_AUTOFILL_STYLE_ID;
   styleEl.textContent = AUTOFILL_CSS;
   document.head.appendChild(styleEl);
 }
@@ -100,6 +114,15 @@ export function useWebAutofillDetection(
       node.removeEventListener("animationstart", handleAnimationStart);
     };
   }, [inputRef, onAutofillChange]);
+}
+
+export function webDataAttr(
+  attrs: Record<string, string>,
+): Record<string, unknown> {
+  if (Platform.OS !== "web") {
+    return {};
+  }
+  return { dataSet: attrs };
 }
 
 export function getWebInputProps(backgroundColor: string, textColor: string) {
