@@ -1,4 +1,20 @@
-# Expo Route Kit
+<h1 align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/logo-route-dark.svg#still">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/logo-route-light.svg#still">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-route-dark.svg">
+    <img src="assets/logo-route-light.svg" width="550" alt="Expo Route Kit">
+  </picture>
+</h1>
+
+<div align="center">
+
+[![Expo SDK 58](https://img.shields.io/badge/Expo_SDK-58-5140E9?style=flat&labelColor=11182D)](https://docs.expo.dev/versions/v58.0.0/)
+[![React Native 0.88](https://img.shields.io/badge/React_Native-0.88-5140E9?style=flat&labelColor=11182D)](https://reactnative.dev/)
+[![Platforms](https://img.shields.io/badge/platforms-iOS%2C%20Android%20%26%20Web-5140E9?style=flat&labelColor=11182D)](#how-to-run-the-project)
+[![License](https://img.shields.io/badge/license-MIT-5140E9?style=flat&labelColor=11182D)](LICENSE)
+
+</div>
 
 > **⚠️ THIS PROJECT IS CURRENTLY UNDER DEVELOPMENT.**
 
@@ -186,5 +202,3 @@ Add the following scripts to the `package.json` of your new project:
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
-
-Copyright (c) 2026 **Carlos Felipe Araújo**.

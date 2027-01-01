@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="-10 -8 1296 180" role="img" aria-label="Expo Route Kit">
+  <defs>
+    <linearGradient id="route" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0.12" stop-color="#A399FF"/>
+      <stop offset="1" stop-color="#44CEFF"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      svg:not(:target) #signal { animation: travel 3.6s ease-in-out infinite }
+    }
+    @keyframes travel {
+      0%, 15% { stroke-dashoffset: 60 }
+      75%, 100% { stroke-dashoffset: -340 }
+    }
+  </style>
+  <g fill="none" stroke-linecap="round">
+    <path d="M134 72 107 24Q96 5 81 25L19 108Q5 129 32 129H124" stroke="url(#route)" stroke-width="29"/>
+    <path id="signal" d="M134 72 107 24Q96 5 81 25L19 108Q5 129 32 129H124" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="6" stroke-dasharray="36 450" stroke-dashoffset="60"/>
+  </g>
+  <path d="M105 98Q105 91 112 95L163 124Q171 129 163 134L112 158Q105 161 105 154Z" fill="#A399FF"/>
+  <g transform="translate(209 29) skewX(-9)" fill="#F3F6FF" fill-rule="evenodd">
+    <path d="M0 0H69V22H26V39H65V60H26V78H69V100H0Z"/>
+    <path d="M74 0H104L120 30 137 0H166L136 49 167 100H137L120 69 103 100H73L105 49Z"/>
+    <path d="M174 0H214Q252 0 252 35T214 70H200V100H174ZM200 22V48H213Q226 48 226 35T213 22Z"/>
+    <path d="M303 -2Q347 -2 347 45V55Q347 102 303 102T259 55V45Q259 -2 303 -2ZM303 21Q286 21 286 44V56Q286 79 303 79T320 56V44Q320 21 303 21Z"/>
+    <path d="M383 0H425Q462 0 462 34Q462 55 443 63L466 100H436L417 67H409V100H383ZM409 22V46H424Q436 46 436 34T424 22Z"/>
+    <path d="M515 -2Q559 -2 559 45V55Q559 102 515 102T471 55V45Q471 -2 515 -2ZM515 21Q498 21 498 44V56Q498 79 515 79T532 56V44Q532 21 515 21Z"/>
+    <path d="M570 0H596V61Q596 79 612 79T628 61V0H654V62Q654 102 612 102T570 62Z"/>
+    <path d="M662 0H740V23H714V100H688V23H662Z"/>
+    <path d="M749 0H818V22H775V39H814V60H775V78H818V100H749Z"/>
+    <g fill="#A399FF">
+      <path d="M855 0H881V39L911 0H942L905 46 943 100H911L888 65 881 73V100H855Z"/>
+      <path d="M949 0H975V100H949Z"/>
+      <path d="M984 0H1062V23H1036V100H1010V23H984Z"/>
+    </g>
+  </g>
+</svg>
